@@ -1,0 +1,84 @@
+{
+  "model_architecture": "Dual-Branch Feature Fusion (Frozen BGE-M3 + Fine-Tuned IndoBERT)",
+  "pytorch_class_name": "BGEIndoBERTRegressor",
+  "indobert_name": "indobenchmark/indobert-base-p1",
+  "bgem3_name": "MarcoAland/Indonesian-bge-m3",
+  "max_length": 512,
+  "bge_dim": 1024,
+  "indobert_dim": 768,
+  "fusion_dim": 1792,
+  "dropout": 0.2,
+  "bge_normalize": true,
+  "normalize_cls_l2": true,
+  "min_score": 0.0,
+  "max_score": 10.0,
+  "agreement_scale_factor": 10,
+  "agreement_tolerances": [
+    3,
+    5,
+    7,
+    10
+  ],
+  "input_format_conceptual": {
+    "indobert": "Pertanyaan [SEP] Kunci_Jawaban [SEP] Jawaban",
+    "bgem3": "Kunci_Jawaban [SEP] Jawaban"
+  },
+  "indobert_input_template": "pertanyaan: {pertanyaan} [SEP] kunci jawaban: {kunci_jawaban} [SEP] jawaban: {jawaban}",
+  "bgem3_input_template": "kunci jawaban: {kunci_jawaban} [SEP] jawaban: {jawaban}",
+  "weights_filename": "best_model_fusion.pt",
+  "tokenizer_dirname": "../tokenizer",
+  "best_fold_selection": {
+    "selection_metric_key": "ac2_l",
+    "selection_metric_name": "AC2-l",
+    "optimization_direction": "max",
+    "best_fold": 4,
+    "best_epoch": 6,
+    "n_splits": 5,
+    "seed": 42
+  },
+  "best_fold_metrics": {
+    "test_loss": 0.008906,
+    "rmse": 0.943,
+    "mae": 0.638,
+    "qwk": 0.6351,
+    "ac2_l": 0.896,
+    "agreement_3_pct": 37.69,
+    "agreement_5_pct": 56.34,
+    "agreement_7_pct": 70.52,
+    "agreement_10_pct": 82.28
+  },
+  "cv_5fold_summary": {
+    "oof": {
+      "rmse": 0.9484,
+      "mae": 0.6829,
+      "qwk": 0.627,
+      "ac2_l": 0.8846,
+      "agreement_3_pct": 29.07,
+      "agreement_5_pct": 50.9,
+      "agreement_7_pct": 67.72,
+      "agreement_10_pct": 81.19
+    },
+    "mean_5fold": {
+      "Test Loss": 0.009,
+      "RMSE": 0.9475,
+      "MAE": 0.6829,
+      "QWK": 0.6253,
+      "AC2-l": 0.8853,
+      "Agreement ±3 (%)": 29.0672,
+      "Agreement ±5 (%)": 50.8955,
+      "Agreement ±7 (%)": 67.7239,
+      "Agreement ±10 (%)": 81.194
+    },
+    "std_5fold": {
+      "Test Loss": 0.0009,
+      "RMSE": 0.0466,
+      "MAE": 0.0395,
+      "QWK": 0.0438,
+      "AC2-l": 0.0077,
+      "Agreement ±3 (%)": 5.2478,
+      "Agreement ±5 (%)": 3.1535,
+      "Agreement ±7 (%)": 2.6582,
+      "Agreement ±10 (%)": 2.4124
+    }
+  }
+}

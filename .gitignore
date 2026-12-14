@@ -1,0 +1,15 @@
+# Abaikan bobot model besar (>100 MB) — diunduh otomatis dari Hugging Face saat dijalankan
+*.pt
+*.pth
+*.bin
+
+# Cache Python & virtual environment
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+.DS_Store
+Thumbs.db
+.ipynb_checkpoints/

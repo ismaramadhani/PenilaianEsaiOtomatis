@@ -1,0 +1,82 @@
+{
+  "model_architecture": "Single-Branch Baseline (Fine-Tuned IndoBERT Saja)",
+  "pytorch_class_name": "IndoBERTRegressor",
+  "indobert_name": "indobenchmark/indobert-base-p1",
+  "bgem3_name": null,
+  "max_length": 512,
+  "bge_dim": 0,
+  "indobert_dim": 768,
+  "fusion_dim": 768,
+  "dropout": 0.2,
+  "bge_normalize": false,
+  "normalize_cls_l2": false,
+  "min_score": 0.0,
+  "max_score": 10.0,
+  "agreement_scale_factor": 10,
+  "agreement_tolerances": [
+    3,
+    5,
+    7,
+    10
+  ],
+  "input_format_conceptual": {
+    "indobert": "Pertanyaan [SEP] Kunci_Jawaban [SEP] Jawaban"
+  },
+  "indobert_input_template": "pertanyaan: {pertanyaan} [SEP] kunci jawaban: {kunci_jawaban} [SEP] jawaban: {jawaban}",
+  "weights_filename": "best_model_indobert.pt",
+  "tokenizer_dirname": "../tokenizer",
+  "best_fold_selection": {
+    "selection_metric_key": "ac2_l",
+    "selection_metric_name": "AC2-l",
+    "optimization_direction": "max",
+    "best_fold": 4,
+    "best_epoch": 2,
+    "n_splits": 5,
+    "seed": 42
+  },
+  "best_fold_metrics": {
+    "test_loss": 0.010872,
+    "rmse": 1.0217,
+    "mae": 0.6714,
+    "qwk": 0.5128,
+    "ac2_l": 0.8864,
+    "agreement_3_pct": 39.18,
+    "agreement_5_pct": 54.29,
+    "agreement_7_pct": 65.67,
+    "agreement_10_pct": 78.73
+  },
+  "cv_5fold_summary": {
+    "oof": {
+      "rmse": 0.9744,
+      "mae": 0.7123,
+      "qwk": 0.5713,
+      "ac2_l": 0.8756,
+      "agreement_3_pct": 27.84,
+      "agreement_5_pct": 47.65,
+      "agreement_7_pct": 62.46,
+      "agreement_10_pct": 77.31
+    },
+    "mean_5fold": {
+      "Test Loss": 0.0096,
+      "RMSE": 0.973,
+      "MAE": 0.7123,
+      "QWK": 0.5706,
+      "AC2-l": 0.8767,
+      "Agreement ±3 (%)": 27.8358,
+      "Agreement ±5 (%)": 47.6493,
+      "Agreement ±7 (%)": 62.4627,
+      "Agreement ±10 (%)": 77.3134
+    },
+    "std_5fold": {
+      "Test Loss": 0.0012,
+      "RMSE": 0.0587,
+      "MAE": 0.0526,
+      "QWK": 0.045,
+      "AC2-l": 0.0118,
+      "Agreement ±3 (%)": 6.8643,
+      "Agreement ±5 (%)": 6.9939,
+      "Agreement ±7 (%)": 5.8634,
+      "Agreement ±10 (%)": 3.8362
+    }
+  }
+}
